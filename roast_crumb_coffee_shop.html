@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roast & Crumb | Specialty Coffee & Artisanal Pastries</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display for headings & Plus Jakarta Sans for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              900: '#1A110C',
+              800: '#2C1E16',
+              700: '#3E2B20',
+              600: '#5C4033',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F1E5',
+              200: '#ECE1CE',
+              300: '#DFCFB3',
+            },
+            caramel: {
+              400: '#D4A373',
+              500: '#C58B52',
+              600: '#A66F3B',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle custom transitions & scrollbar */
+    body {
+      background-color: #FDFBF7;
+      color: #2C1E16;
+    }
+
+    .cart-drawer {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cart-overlay {
+      transition: opacity 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    /* Hide scrollbar for category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-caramel-400 selection:text-white">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-espresso-800 text-caramel-400 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-mug-hot text-lg"></i>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso-900">Roast & Crumb</span>
+            <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-caramel-600 font-semibold -mt-1">Specialty Coffee</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-espresso-700">
+          <a href="#home" class="hover:text-caramel-600 transition-colors">Home</a>
+          <a href="#menu" class="hover:text-caramel-600 transition-colors">Menu</a>
+          <a href="#about" class="hover:text-caramel-600 transition-colors">About Us</a>
+          <a href="#contact" class="hover:text-caramel-600 transition-colors">Visit Us</a>
+        </nav>
+
+        <!-- Actions: Cart & Mobile Menu -->
+        <div class="flex items-center gap-3">
+          <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-espresso-800 hover:bg-espresso-700 text-cream-50 px-4 py-2.5 rounded-full text-sm font-medium transition-all shadow-sm hover:shadow-md active:scale-95" aria-label="Open shopping cart">
+            <i class="fa-solid fa-bag-shopping text-caramel-400"></i>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-caramel-500 text-white">0</span>
+          </button>
+
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-full text-espresso-800 hover:bg-cream-200 transition-colors" aria-label="Toggle navigation menu">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-t border-cream-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-espresso-800 font-medium hover:bg-cream-100 transition-colors">Home</a>
+      <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-espresso-800 font-medium hover:bg-cream-100 transition-colors">Menu</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-espresso-800 font-medium hover:bg-cream-100 transition-colors">About Us</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-espresso-800 font-medium hover:bg-cream-100 transition-colors">Visit Us</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden bg-espresso-900 text-cream-50">
+    <!-- Subtle Background Image with Warm Dark Overlay -->
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=80"
+           alt="Warm specialty coffee pour-over"
+           class="w-full h-full object-cover opacity-35"
+           onerror="this.onerror=null;this.src='https://placehold.co/1800x900/2C1E16/FDFBF7?text=Roast+%26+Crumb';">
+      <div class="absolute inset-0 bg-gradient-to-r from-espresso-900 via-espresso-900/85 to-espresso-900/40"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-40">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-50/10 border border-caramel-400/30 text-caramel-400 text-xs font-semibold uppercase tracking-widest mb-6 backdrop-blur-sm">
+          <i class="fa-solid fa-seedling"></i> Small-Batch Roasted Daily
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-6">
+          Crafted Slowly, <br>
+          <span class="italic font-normal text-caramel-400">Served Warm.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-cream-200/90 leading-relaxed mb-10 max-w-xl">
+          Experience single-origin espresso, slow-steeped cold brew, and flaky pastries baked fresh every morning in our neighborhood café.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#menu" class="inline-flex items-center gap-2 bg-caramel-500 hover:bg-caramel-600 text-white px-7 py-3.5 rounded-full font-semibold shadow-lg shadow-espresso-900/40 transition-all hover:-translate-y-0.5 active:scale-95">
+            Explore Our Menu
+            <i class="fa-solid fa-arrow-right text-sm"></i>
+          </a>
+          <a href="#about" class="inline-flex items-center gap-2 bg-cream-50/10 hover:bg-cream-50/20 text-cream-50 border border-cream-50/25 px-7 py-3.5 rounded-full font-semibold backdrop-blur-sm transition-all">
+            Our Story
+          </a>
+        </div>
+
+        <!-- Quick Highlights -->
+        <div class="mt-14 grid grid-cols-3 gap-6 max-w-md pt-8 border-t border-cream-50/15">
+          <div>
+            <p class="font-serif text-2xl font-bold text-caramel-400">100%</p>
+            <p class="text-xs text-cream-200/80 mt-0.5">Arabica Beans</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-bold text-caramel-400">18 hrs</p>
+            <p class="text-xs text-cream-200/80 mt-0.5">Cold Brew Steep</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-bold text-caramel-400">Daily</p>
+            <p class="text-xs text-cream-200/80 mt-0.5">Fresh Bakery</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="py-20 sm:py-24 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-caramel-600">Curated Offerings</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2 mb-4">Our Café Menu</h2>
+        <p class="text-espresso-600 text-sm sm:text-base">
+          Filter by category and add your favorites directly to your order bag.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-2 mb-10">
+        <button data-category="All" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-espresso-800 text-cream-50 shadow-sm">
+          All Items
+        </button>
+        <button data-category="Espresso" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream-100 text-espresso-700 hover:bg-cream-200">
+          <i class="fa-solid fa-mug-saucer mr-1.5 text-caramel-600"></i>Espresso
+        </button>
+        <button data-category="Cold Brew" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream-100 text-espresso-700 hover:bg-cream-200">
+          <i class="fa-solid fa-glass-water mr-1.5 text-caramel-600"></i>Cold Brew
+        </button>
+        <button data-category="Tea" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream-100 text-espresso-700 hover:bg-cream-200">
+          <i class="fa-solid fa-leaf mr-1.5 text-caramel-600"></i>Tea
+        </button>
+        <button data-category="Pastries" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream-100 text-espresso-700 hover:bg-cream-200">
+          <i class="fa-solid fa-bread-slice mr-1.5 text-caramel-600"></i>Pastries
+        </button>
+      </div>
+
+      <!-- Menu Cards Grid (Populated via JS) -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Cards injected by renderMenu() -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="py-20 sm:py-24 bg-cream-100 border-y border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Visual Collage -->
+        <div class="relative">
+          <div class="rounded-3xl overflow-hidden shadow-xl border border-cream-200">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80"
+                 alt="Cozy interior of Roast & Crumb coffee shop"
+                 class="w-full h-80 sm:h-[420px] object-cover hover:scale-105 transition-transform duration-700"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/ECE1CE/2C1E16?text=Our+Cafe';">
+          </div>
+          <!-- Floating Badge -->
+          <div class="absolute -bottom-6 -right-2 sm:right-6 bg-espresso-900 text-cream-50 p-5 rounded-2xl shadow-xl max-w-[220px] border border-espresso-700">
+            <p class="font-serif text-3xl font-bold text-caramel-400">2018</p>
+            <p class="text-xs text-cream-200 mt-1 leading-relaxed">Roasting ethically sourced beans for our community since day one.</p>
+          </div>
+        </div>
+
+        <!-- Story Copy -->
+        <div class="pt-6 lg:pt-0">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-caramel-600">About Us</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2 mb-6 leading-tight">
+            Where Great Coffee Meets Warm Conversations.
+          </h2>
+          <p class="text-espresso-700 leading-relaxed mb-5">
+            At <strong class="font-semibold text-espresso-900">Roast & Crumb</strong>, we believe a cup of coffee should be a quiet ritual worth savoring. Every bean is sustainably sourced from small-holder farms, roasted in small batches, and dialed in daily by passionate baristas.
+          </p>
+          <p class="text-espresso-700 leading-relaxed mb-8">
+            Alongside our espresso bar, our in-house bakers craft laminated croissants, spiced cardamom buns, and seasonal tarts each morning—made with real butter, patience, and zero shortcuts.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3 bg-cream-50 p-4 rounded-2xl border border-cream-200">
+              <div class="w-10 h-10 rounded-xl bg-caramel-400/20 text-caramel-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-earth-asia"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-espresso-900 text-sm">Ethical Sourcing</h3>
+                <p class="text-xs text-espresso-600 mt-0.5">Direct trade with family-owned estates.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 bg-cream-50 p-4 rounded-2xl border border-cream-200">
+              <div class="w-10 h-10 rounded-xl bg-caramel-400/20 text-caramel-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-fire-burner"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-espresso-900 text-sm">In-House Roasting</h3>
+                <p class="text-xs text-espresso-600 mt-0.5">Small batches roasted fresh every week.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Location Footer -->
+  <footer id="contact" class="bg-espresso-900 text-cream-200 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-espresso-700/80">
+        <!-- Brand Info -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-full bg-caramel-500 text-espresso-900 flex items-center justify-center">
+              <i class="fa-solid fa-mug-hot"></i>
+            </div>
+            <span class="font-serif text-2xl font-bold text-cream-50">Roast & Crumb</span>
+          </div>
+          <p class="text-sm text-cream-200/80 leading-relaxed mb-5">
+            Your neighborhood sanctuary for artisan espresso, cold brews, and freshly baked pastries.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#contact" class="w-9 h-9 rounded-full bg-espresso-800 hover:bg-caramel-500 text-cream-100 flex items-center justify-center transition-colors" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#contact" class="w-9 h-9 rounded-full bg-espresso-800 hover:bg-caramel-500 text-cream-100 flex items-center justify-center transition-colors" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="#contact" class="w-9 h-9 rounded-full bg-espresso-800 hover:bg-caramel-500 text-cream-100 flex items-center justify-center transition-colors" aria-label="Twitter">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div>
+          <h3 class="font-serif text-lg font-semibold text-cream-50 mb-4">Find Us</h3>
+          <ul class="space-y-3 text-sm text-cream-200/80">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot text-caramel-400 mt-1"></i>
+              <span>42 Roastery Lane, Nungambakkam<br>Chennai, Tamil Nadu 600034</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-phone text-caramel-400"></i>
+              <span>+91 44 2815 0936</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope text-caramel-400"></i>
+              <span>hello@roastandcrumb.in</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Opening Hours -->
+        <div>
+          <h3 class="font-serif text-lg font-semibold text-cream-50 mb-4">Opening Hours</h3>
+          <ul class="space-y-2.5 text-sm text-cream-200/80">
+            <li class="flex justify-between gap-4">
+              <span>Mon – Fri</span>
+              <span class="text-cream-50 font-medium">7:30 AM – 9:30 PM</span>
+            </li>
+            <li class="flex justify-between gap-4">
+              <span>Saturday</span>
+              <span class="text-cream-50 font-medium">8:00 AM – 10:30 PM</span>
+            </li>
+            <li class="flex justify-between gap-4">
+              <span>Sunday</span>
+              <span class="text-cream-50 font-medium">8:30 AM – 9:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h3 class="font-serif text-lg font-semibold text-cream-50 mb-4">Stay Brewed</h3>
+          <p class="text-sm text-cream-200/80 mb-4">Get seasonal roast drops and morning pastry specials.</p>
+          <form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row gap-2">
+            <input type="email" id="newsletter-email" required placeholder="Your email"
+                   class="w-full px-4 py-2.5 rounded-full bg-espresso-800 border border-espresso-700 text-cream-50 placeholder-cream-200/50 text-sm focus:outline-none focus:border-caramel-400 transition-colors">
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-caramel-500 hover:bg-caramel-600 text-white text-sm font-semibold transition-colors whitespace-nowrap">
+              Join
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-200/60">
+        <p>&copy; 2026 Roast & Crumb Coffee Roasters. All rights reserved.</p>
+        <p>Crafted with warmth & freshly ground espresso.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Drawer Overlay -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="cart-overlay fixed inset-0 bg-espresso-900/55 backdrop-blur-sm z-50 opacity-0 pointer-events-none"></div>
+
+  <!-- Shopping Cart Slide-over Drawer -->
+  <aside id="cart-drawer" class="cart-drawer fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 shadow-2xl z-50 translate-x-full flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-cream-200 flex items-center justify-between bg-cream-100/70">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-espresso-800 text-caramel-400 flex items-center justify-center">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+        <div>
+          <h2 class="font-serif text-xl font-bold text-espresso-900">Your Order</h2>
+          <p id="cart-item-count-text" class="text-xs text-espresso-600">0 items</p>
+        </div>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full hover:bg-cream-200 text-espresso-700 flex items-center justify-center transition-colors" aria-label="Close cart">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+      <!-- Items injected dynamically -->
+    </div>
+
+    <!-- Cart Footer Summary -->
+    <div class="p-6 border-t border-cream-200 bg-cream-100/60 space-y-4">
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between text-espresso-600">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="font-medium text-espresso-900">$0.00</span>
+        </div>
+        <div class="flex justify-between text-espresso-600">
+          <span>Taxes (5%)</span>
+          <span id="cart-tax" class="font-medium text-espresso-900">$0.00</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-espresso-900 pt-2 border-t border-cream-200">
+          <span>Total</span>
+          <span id="cart-total" class="text-caramel-600">$0.00</span>
+        </div>
+      </div>
+
+      <button onclick="checkout()" id="checkout-btn" class="w-full py-3.5 rounded-full bg-espresso-800 hover:bg-espresso-700 text-cream-50 font-semibold shadow-md transition-all active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed">
+        Place Order
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification (No alert() used) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-5 py-3 rounded-full bg-espresso-900 text-cream-50 text-sm font-medium shadow-xl border border-espresso-700">
+      <i class="fa-solid fa-circle-check text-caramel-400"></i>
+      <span id="toast-message">Added to cart</span>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // Menu Data
+    const menuItems = [
+      {
+        id: 1,
+        name: "Caramel Latte",
+        category: "Espresso",
+        price: 5.25,
+        description: "Rich double espresso swirled with house-made salted caramel and velvety steamed milk.",
+        image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80",
+        tag: "Bestseller"
+      },
+      {
+        id: 2,
+        name: "Classic Cappuccino",
+        category: "Espresso",
+        price: 4.50,
+        description: "Balanced shot of single-origin espresso topped with thick, silky microfoam.",
+        image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        name: "Double Espresso",
+        category: "Espresso",
+        price: 3.50,
+        description: "Bold, syrupy double shot featuring tasting notes of dark chocolate and toasted hazelnut.",
+        image: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        name: "Vanilla Sweet Cream Cold Brew",
+        category: "Cold Brew",
+        price: 5.50,
+        description: "18-hour slow-steeped cold brew crowned with house vanilla sweet cream over crystal ice.",
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80",
+        tag: "Popular"
+      },
+      {
+        id: 5,
+        name: "Citrus Tonic Espresso",
+        category: "Cold Brew",
+        price: 5.75,
+        description: "Crisp chilled tonic water layered with cold-extracted espresso and fresh orange peel.",
+        image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 6,
+        name: "Iced Matcha Latte",
+        category: "Tea",
+        price: 5.25,
+        description: "Ceremonial-grade Uji matcha whisked smooth over ice with your choice of oat or dairy milk.",
+        image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80",
+        tag: "New"
+      },
+      {
+        id: 7,
+        name: "Spiced Masala Chai",
+        category: "Tea",
+        price: 4.25,
+        description: "Assam black tea simmered with crushed cardamom, fresh ginger, cinnamon, and whole milk.",
+        image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 8,
+        name: "Butter Croissant",
+        category: "Pastries",
+        price: 4.00,
+        description: "Golden, honeycombed French croissant laminated with cultured butter and baked fresh daily.",
+        image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80",
+        tag: "Fresh Baked"
+      },
+      {
+        id: 9,
+        name: "Almond Pain au Chocolat",
+        category: "Pastries",
+        price: 4.75,
+        description: "Flaky pastry filled with dark chocolate batons, topped with almond cream and toasted flakes.",
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 10,
+        name: "Cinnamon Cardamom Bun",
+        category: "Pastries",
+        price: 4.50,
+        description: "Soft brioche knot swirled with aromatic Ceylon cinnamon, green cardamom, and pearl sugar.",
+        image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    // State
+    let activeCategory = 'All';
+    let cart = [];
+
+    // Initialize UI
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      renderCart();
+
+      // Category Filter Click Handlers
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.category;
+          
+          // Update active pill styling
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('bg-espresso-800', 'text-cream-50', 'shadow-sm');
+            b.classList.add('bg-cream-100', 'text-espresso-700');
+          });
+          btn.classList.remove('bg-cream-100', 'text-espresso-700');
+          btn.classList.add('bg-espresso-800', 'text-cream-50', 'shadow-sm');
+
+          renderMenu();
+        });
+      });
+    });
+
+    // Render Menu Grid
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const filtered = activeCategory === 'All'
+        ? menuItems
+        : menuItems.filter(item => item.category === activeCategory);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="animate-fade-in group bg-white rounded-3xl overflow-hidden border border-cream-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+          <!-- Image -->
+          <div class="relative h-52 overflow-hidden bg-cream-100">
+            <img src="${item.image}"
+                 alt="${item.name}"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/ECE1CE/2C1E16?text=${encodeURIComponent(item.name)}';">
+            ${item.tag ? `
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso-900/85 backdrop-blur-sm text-caramel-400 text-[11px] font-semibold uppercase tracking-wider">
+                ${item.tag}
+              </span>
+            ` : ''}
+            <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-cream-50/95 text-espresso-900 text-xs font-bold shadow-sm">
+              $${item.price.toFixed(2)}
+            </span>
+          </div>
+
+          <!-- Content -->
+          <div class="p-5 flex-1 flex flex-col">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-caramel-600">${item.category}</span>
+            <h3 class="font-serif text-lg font-bold text-espresso-900 mt-1 mb-2">${item.name}</h3>
+            <p class="text-sm text-espresso-600 leading-relaxed flex-1 mb-5">
+              ${item.description}
+            </p>
+            <button onclick="addToCart(${item.id})"
+                    class="w-full py-2.5 px-4 rounded-full bg-cream-100 hover:bg-espresso-800 text-espresso-900 hover:text-cream-50 font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+              <i class="fa-solid fa-plus text-xs"></i>
+              Add to Cart
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Add item to Cart
+    function addToCart(id) {
+      const product = menuItems.find(item => item.id === id);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      renderCart();
+      showToast(`Added ${product.name} to your cart`);
+    }
+
+    // Adjust item quantity
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      renderCart();
+    }
+
+    // Remove item completely
+    function removeItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      renderCart();
+    }
+
+    // Render Shopping Cart
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const badge = document.getElementById('cart-badge');
+      const countText = document.getElementById('cart-item-count-text');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const taxEl = document.getElementById('cart-tax');
+      const totalEl = document.getElementById('cart-total');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const tax = subtotal * 0.05;
+      const total = subtotal + tax;
+
+      badge.textContent = totalQty;
+      countText.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'}`;
+      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      taxEl.textContent = `$${tax.toFixed(2)}`;
+      totalEl.textContent = `$${total.toFixed(2)}`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-espresso-600">
+            <div class="w-16 h-16 rounded-full bg-cream-200/70 flex items-center justify-center mb-4 text-caramel-600">
+              <i class="fa-solid fa-mug-hot text-2xl"></i>
+            </div>
+            <p class="font-serif text-lg font-semibold text-espresso-900">Your cart is empty</p>
+            <p class="text-sm mt-1 max-w-[220px]">Browse our menu to add freshly brewed coffee or warm pastries.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-4 bg-white p-3.5 rounded-2xl border border-cream-200 shadow-sm">
+          <img src="${item.image}"
+               alt="${item.name}"
+               class="w-20 h-20 rounded-xl object-cover shrink-0 bg-cream-100"
+               onerror="this.onerror=null;this.src='https://placehold.co/100x100/ECE1CE/2C1E16?text=Item';">
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-semibold text-espresso-900 text-sm truncate">${item.name}</h4>
+                <p class="text-xs text-caramel-600 font-semibold mt-0.5">$${(item.price * item.qty).toFixed(2)}</p>
+              </div>
+              <button onclick="removeItem(${item.id})" class="text-espresso-600/60 hover:text-red-600 transition-colors p-1" aria-label="Remove item">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 mt-2">
+              <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-900 flex items-center justify-center transition-colors" aria-label="Decrease quantity">
+                <i class="fa-solid fa-minus text-[10px]"></i>
+              </button>
+              <span class="w-6 text-center text-sm font-semibold text-espresso-900">${item.qty}</span>
+              <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-900 flex items-center justify-center transition-colors" aria-label="Increase quantity">
+                <i class="fa-solid fa-plus text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Toggle Cart Drawer
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-overlay');
+
+      if (open) {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('opacity-0', 'pointer-events-none');
+        document.body.classList.add('overflow-hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    // Toggle Mobile Navigation
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Checkout Action (Simulated)
+    function checkout() {
+      if (cart.length === 0) return;
+      const itemCount = cart.reduce((sum, i) => sum + i.qty, 0);
+      cart = [];
+      renderCart();
+      toggleCart(false);
+      showToast(`Order placed for ${itemCount} item${itemCount > 1 ? 's' : ''}! Preparing your brew.`);
+    }
+
+    // Newsletter Subscribe Handler
+    function handleSubscribe(event) {
+      event.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      if (input.value.trim()) {
+        showToast('Thanks for joining our coffee club!');
+        input.value = '';
+      }
+    }
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
